@@ -1,28 +1,20 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital Research Lab</title>
-  <style>
-    body { margin: 0; background: #f1f5f9; color: #17324d; font: 16px/1.6 system-ui, sans-serif; }
-    main { max-width: 760px; margin: 5vh auto; padding: 2rem; background: white; border-radius: 16px; box-sizing: border-box; }
-    h1 { line-height: 1.2; } a { color: #175ca0; } .status { color: #146a63; font-weight: 600; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Research Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
 </head>
 <body>
-  <main>
-    <p class="status">DIGITAL RESEARCH LAB · Спринт 3</p>
-    <h1>Цифрова лабораторія аспіранта</h1>
-    <p>Вебсервер працює. Модель опрацювання наукових джерел доступна через REST API.</p>
-    <ul>
-      <li><a href="/docs">Swagger UI — інтерактивне тестування API</a></li>
-      <li><a href="/api/health">Перевірка працездатності</a></li>
-      <li><a href="/api/scenarios">Контрольні сценарії A–E</a></li>
-      <li><a href="/api/experiments">729 конфігурацій</a></li>
-      <li><a href="/api/optimize?budget=24">Оптимізація за бюджету 24</a></li>
-    </ul>
-    <p>Повноцінний інтерактивний інтерфейс буде реалізовано у спринті 4.</p>
-  </main>
-</body>
-</html>
+<header><div class="wrap head"><div><p class="eyebrow">DIGITAL RESEARCH LAB / 2026</p><h1>Цифрова лабораторія аспіранта</h1><p>Системний підхід · від наукової проблеми до експерименту</p></div><a class="api" href="/docs">REST API / Swagger ↗</a></div></header>
+<div class="wrap">
+<nav aria-label="Розділи лабораторії"><button data-tab="research" aria-current="page">Дослідження</button><button data-tab="model">Модель системи</button><button data-tab="sim">Симулятор</button><button data-tab="exp">Експерименти</button><button data-tab="conclusions">Висновки</button></nav>
+<main>
+<section id="research" class="panel"><p class="eyebrow">01 / МЕТОДОЛОГІЯ</p><h2>Від локального до системного</h2><p class="lead">Чи завжди посилення одного компонента покращує результат усієї системи?</p><div class="cards"><article><h3>Проблема</h3>Локальне вдосконалення не гарантує загального приросту результативності.</article><article><h3>Об’єкт</h3>Процес функціонування системи опрацювання наукових джерел.</article><article><h3>Предмет</h3>Залежність результативності від продуктивності підсистем.</article><article><h3>Мета</h3>Виявити умови впливу продуктивності компонентів на загальний результат.</article><article><h3>Гіпотеза</h3>За однакового умовного ресурсу збалансований розподіл може бути результативнішим.</article><article><h3>Метод</h3>Детерміноване дискретне моделювання, порівняння сценаріїв, повний перебір.</article></div><button class="primary" data-go="model">Перейти до моделі →</button></section>
+<section id="model" class="panel" hidden><p class="eyebrow">02 / ФОРМАЛІЗАЦІЯ</p><h2>Три взаємозалежні підсистеми</h2><div class="pipeline"><span>Надходження λ</span><article>Черга q₁<h3>Відбір c₁</h3></article><article>Черга q₂<h3>Аналіз c₂</h3></article><article>Черга q₃<h3>Узагальнення c₃</h3></article><span>Результат R</span></div><div class="cards"><article><h3>Модель</h3><p class="formula">R = T × min(λ, c₁, c₂, c₃)</p><p>За сталих параметрів і порожніх початкових черг.</p></article><article><h3>Закон збереження</h3><p class="formula">Tλ = R + q₁ + q₂ + q₃</p><p>Кожне джерело враховано рівно один раз.</p></article><article><h3>Умовний ресурс</h3><p class="formula">C = c₁ + c₂ + c₃</p><p>Максимізуємо R за C ≤ B.</p></article></div><h3>Припущення</h3><p>Початкові черги порожні, надходження та потужності сталі; джерела однорідні, не відкидаються і можуть пройти всі етапи протягом дня. Якість аналізу, випадковість та реальні витрати не моделюються.</p><button class="primary" data-go="sim">Відкрити симулятор →</button></section>
+<section id="sim" class="panel" hidden><p class="eyebrow">03 / ІМІТАЦІЙНИЙ ЕКСПЕРИМЕНТ</p><h2>Симулятор системи</h2><div class="split"><article><h3>Параметри</h3><div id="sliders"></div><button class="primary" id="run">Запустити експеримент</button><h3>Контрольні сценарії</h3><div id="presets" class="buttons"></div><p id="sim-status" role="status" aria-live="polite"></p></article><div><div id="kpis" class="kpis" aria-live="polite"></div><div id="queues" class="pipeline queues"></div><p id="bottleneck" class="notice"></p></div></div><article class="plot"><h3>Динаміка черг та завершених джерел</h3><div id="history-chart"></div></article></section>
+<section id="exp" class="panel" hidden><p class="eyebrow">04 / СЕРІЯ ЕКСПЕРИМЕНТІВ</p><h2>Порівняння та оптимізація</h2><p>Фіксовані умови: 10 днів, 12 джерел/день, потужності перебору 4–12.</p><button id="reload">Оновити серію</button><p id="exp-status" role="status"></p><div class="split"><article class="plot"><h3>Сценарії A–E</h3><div id="scenario-chart"></div><div id="scenario-table"></div></article><article class="plot"><h3>Максимум за ресурсним бюджетом</h3><div id="budget-chart"></div></article></div><article><h3>Пошук оптимуму</h3><label for="budget">Бюджет <output id="budget-value">24</output></label><input id="budget" type="range" min="12" max="36" value="24"><button id="optimize" class="primary">Знайти оптимум</button><p id="opt-status" role="status"></p><div id="optimal" aria-live="polite"></div></article><details><summary>Усі конфігурації перебору</summary><div id="all-table"></div></details></section>
+<section id="conclusions" class="panel" hidden><p class="eyebrow">05 / ІНТЕРПРЕТАЦІЯ</p><h2>Що показує експеримент?</h2><div class="cards"><article><h3>Цілісність</h3>Оцінюємо завершені джерела, а не суму локальних операцій.</article><article><h3>Структурність</h3>Послідовні етапи й черги визначають поведінку системи.</article><article><h3>Взаємозалежність</h3>Посилення відбору може лише перемістити чергу до аналізу.</article><article><h3>Цілеспрямованість</h3>Розподіляємо обмежений ресурс відповідно до системної мети.</article></div><p class="notice">Завдання: знайдіть конфігурацію, яка за ресурсу 24 опрацює максимум джерел, і поясніть результат.</p><p>Верифікація перевіряє відповідність коду математичній моделі. Валідація потребує реальних незалежних даних і тут не виконується. Результат є навчальною демонстрацією, а не заявою про наукову новизну.</p><button class="primary" data-go="exp">Перевірити експеримент →</button></section>
+</main><footer>Digital Research Lab · синтетичні дані · Python / FastAPI / JavaScript</footer></div>
+</body></html>
