@@ -30,7 +30,7 @@ Python, FastAPI, HTML, CSS, JavaScript, Fetch API, Chart.js, Markdown, Mermaid. 
 | Спринт | Результат | Стан |
 |---|---|---|
 | 1 | Постановка, документація, залежності | Завершено |
-| 2 | Python-модель, експерименти, pytest | Заплановано |
+| 2 | Python-модель, експерименти, pytest | Завершено |
 | 3 | FastAPI та REST API | Заплановано |
 | 4 | Інтерактивний сайт | Заплановано |
 | 5 | Фінальна перевірка, VS Code, Port Forwarding | Заплановано |
@@ -45,6 +45,20 @@ python -m venv .venv
 code .
 ```
 
-Стан спринту 1: документація та початкові залежності; виконуваного застосунку ще немає. Після спринту 2 планується запуск `python experiments.py` та `python -m pytest -q`; після спринту 3 — `python -m uvicorn main:app --port 8000` з активованим середовищем або через його Python.
+Стан спринту 2: готова Python-модель, вебсервер ще не створено. Після спринту 3 — `python -m uvicorn main:app --port 8000`.
+
+## Запуск експериментів і тестів
+
+```powershell
+git pull
+.\.venv\Scripts\python.exe experiments.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+`model.py`: `simulate(days, arrivals, c1, c2, c3)` повертає JSON-сумісний словник, зокрема `received`, `processed`, `q1`–`q3`, `completion_percent`, `resource`, `history` (стан за кожен день), `bottlenecks` (номери підсистем) та `arrival_limited` (надходження не перевищує мінімум потужностей).
+
+`experiments.py`: `run_scenarios()`, `run_experiments()` (729 записів без історії), `optimize(budget)` (усі оптимальні конфігурації за C ≤ budget), `budget_curve()` (максимум для кожного бюджету 12–36). Умови серійних експериментів: 10 днів, 12 джерел/день.
+
+Контроль: A–E — 50, 50, 70, 80, 120; бюджет 24 — 80 джерел, (8, 8, 8).
 
 Модель демонстраційна: не оцінює якість наукового аналізу, не містить реальних даних і не є заявою про наукову новизну.
