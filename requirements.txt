@@ -1,0 +1,5 @@
+# Initial dependencies for upcoming sprints
+fastapi
+uvicorn
+pytest
+httpx
