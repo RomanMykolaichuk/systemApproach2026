@@ -1,0 +1,425 @@
+/* =====================================
+   1. КОЛЬОРОВА СХЕМА
+   ===================================== */
+
+:root {
+  --primary: #142c43;
+  --accent: #2563eb;
+  --success: #059669;
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dce3eb;
+}
+
+/* =====================================
+   2. ЗАГАЛЬНІ НАЛАШТУВАННЯ
+   ===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+/* =====================================
+   3. ЗАГОЛОВОК САЙТУ
+   ===================================== */
+
+header {
+  background: linear-gradient(120deg, #142c43, #244c70);
+  color: white;
+  padding: 40px 25px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 10px 0;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+header p {
+  margin: 5px 0;
+  color: #cbdbea;
+}
+
+header p:first-child {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* =====================================
+   4. ОСНОВНИЙ КОНТЕЙНЕР
+   ===================================== */
+
+main {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+section {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(20, 44, 67, 0.04);
+}
+
+.description {
+  border-left: 5px solid var(--accent);
+}
+
+.description p {
+  margin-bottom: 0;
+}
+
+/* =====================================
+   5. РОБОЧА ОБЛАСТЬ — CSS GRID
+   ===================================== */
+
+.workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.parameters,
+.visualization {
+  min-width: 0;
+}
+
+/* =====================================
+   6. ФОРМА ВВЕДЕННЯ ДАНИХ
+   ===================================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 0;
+  min-width: 0;
+  background-color: #f8fafc;
+}
+
+legend {
+  color: var(--primary);
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--muted);
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  background: white;
+  color: var(--primary);
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input[type="number"]:last-child {
+  margin-bottom: 0;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =====================================
+   7. КНОПКИ
+   ===================================== */
+
+button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#calculate {
+  background: var(--accent);
+  color: white;
+}
+
+#calculate:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+#reset {
+  background: #e8edf3;
+  color: var(--primary);
+}
+
+#reset:hover {
+  background: #dbe3ed;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* =====================================
+   8. МАТЕМАТИЧНА МОДЕЛЬ
+   ===================================== */
+
+#mathModel {
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+#mathModel h3 {
+  margin: 12px 0;
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#mathModel p {
+  font-family: Consolas, monospace;
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+#objectiveFunction {
+  color: var(--accent);
+  font-size: 22px !important;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   9. ГРАФІЧНА ВІЗУАЛІЗАЦІЯ
+   ===================================== */
+
+#optimizationChart {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  margin-top: 15px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend p {
+  margin: 0;
+}
+
+/* =====================================
+   10. КАРТКИ РЕЗУЛЬТАТІВ
+   ===================================== */
+
+.result-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.result-card {
+  padding: 20px 12px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  background-color: #f8fafc;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: 0.2s;
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(20, 44, 67, 0.08);
+}
+
+.result-card h3 {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  min-height: 42px;
+}
+
+.result-card p {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: bold;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.result-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.result-card:nth-child(3) {
+  border-top-color: var(--success);
+}
+
+#maxEfficiency {
+  color: var(--success);
+}
+
+/* =====================================
+   11. АНАЛІТИЧНИЙ ВИСНОВОК
+   ===================================== */
+
+.conclusion {
+  border-left: 5px solid var(--success);
+}
+
+#conclusion {
+  background-color: #f0fdf7;
+  padding: 20px;
+  border-radius: 8px;
+  color: #145c45;
+  margin-bottom: 0;
+}
+
+/* =====================================
+   12. НИЖНЯ ЧАСТИНА САЙТУ
+   ===================================== */
+
+footer {
+  background-color: var(--primary);
+  color: #cbd5e1;
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer p {
+  margin: 4px;
+}
+
+/* =====================================
+   13. АДАПТИВНИЙ ДИЗАЙН
+   ===================================== */
+
+/* Планшети та невеликі ноутбуки */
+
+@media (max-width: 1000px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .result-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Смартфони */
+
+@media (max-width: 600px) {
+  main {
+    padding: 0 12px;
+    margin-top: 15px;
+  }
+
+  section {
+    padding: 16px;
+  }
+
+  header {
+    padding: 30px 15px;
+  }
+
+  .result-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .legend {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  #mathModel p {
+    font-size: 15px;
+  }
+}

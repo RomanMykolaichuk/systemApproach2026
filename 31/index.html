@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Оптимізація роботи аспіранта</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Заголовок вебсторінки -->
+
+    <header>
+      <p>Digital Research Lab</p>
+      <h1>Оптимізація наукової діяльності аспіранта</h1>
+      <p>Дослідження операцій та лінійне програмування</p>
+    </header>
+
+    <main>
+      <!-- Постановка задачі -->
+
+      <section class="description">
+        <h2>Постановка задачі</h2>
+
+        <p>
+          Необхідно оптимально розподілити час аспіранта між теоретичною та
+          експериментальною роботою з урахуванням обмежень часу та ресурсів.
+        </p>
+      </section>
+
+      <div class="workspace">
+        <!-- Панель введення даних -->
+
+        <section class="parameters">
+          <h2>Вихідні дані</h2>
+
+          <form id="optimizationForm">
+            <fieldset>
+              <legend>Доступні ресурси</legend>
+
+              <label for="totalTime"> Загальний час, годин </label>
+              <input type="number" id="totalTime" value="40" min="0" required />
+
+              <label for="budget"> Загальний бюджет, грн </label>
+              <input type="number" id="budget" value="8000" min="0" required />
+            </fieldset>
+
+            <fieldset>
+              <legend>Теоретична робота</legend>
+
+              <label for="theoryEfficiency"> Результативність за годину </label>
+              <input
+                type="number"
+                id="theoryEfficiency"
+                value="3"
+                min="0"
+                step="any"
+                required
+              />
+
+              <label for="theoryCost"> Вартість години, грн </label>
+              <input
+                type="number"
+                id="theoryCost"
+                value="100"
+                min="0"
+                required
+              />
+
+              <label for="minTheory"> Мінімальна кількість годин </label>
+              <input
+                type="number"
+                id="minTheory"
+                value="10"
+                min="0"
+                step="any"
+                required
+              />
+            </fieldset>
+
+            <fieldset>
+              <legend>Експериментальна робота</legend>
+
+              <label for="experimentEfficiency">
+                Результативність за годину
+              </label>
+              <input
+                type="number"
+                id="experimentEfficiency"
+                value="5"
+                min="0"
+                step="any"
+                required
+              />
+
+              <label for="experimentCost"> Вартість години, грн </label>
+              <input
+                type="number"
+                id="experimentCost"
+                value="300"
+                min="0"
+                required
+              />
+
+              <label for="minExperiment"> Мінімальна кількість годин </label>
+              <input
+                type="number"
+                id="minExperiment"
+                value="10"
+                min="0"
+                step="any"
+                required
+              />
+            </fieldset>
+
+            <button type="submit" id="calculate">
+              Знайти оптимальний розподіл
+            </button>
+
+            <button type="reset" id="reset">Початкові параметри</button>
+          </form>
+        </section>
+
+        <!-- Математична модель та графік -->
+
+        <section class="visualization">
+          <h2>Математична модель</h2>
+
+          <div id="mathModel">
+            <h3>Цільова функція</h3>
+
+            <p id="objectiveFunction">F = 3x + 5y → max</p>
+
+            <h3>Обмеження</h3>
+
+            <p id="timeConstraint">x + y ≤ 40</p>
+
+            <p id="budgetConstraint">100x + 300y ≤ 8000</p>
+
+            <p id="theoryConstraint">x ≥ 10</p>
+            <p id="experimentConstraint">y ≥ 10</p>
+          </div>
+
+          <h2>Графічний метод розв'язання</h2>
+
+          <canvas id="optimizationChart" width="600" height="450">
+            Графік допустимих розв'язків
+          </canvas>
+
+          <div class="legend">
+            <p>Вісь X — теоретична робота</p>
+            <p>Вісь Y — експериментальна робота</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Результати оптимізації -->
+
+      <section class="results">
+        <h2>Результати оптимізації</h2>
+
+        <div class="result-cards">
+          <article class="result-card">
+            <h3>Теоретична робота</h3>
+            <p id="optimalTheory">—</p>
+            <span>годин</span>
+          </article>
+
+          <article class="result-card">
+            <h3>Експериментальна робота</h3>
+            <p id="optimalExperiment">—</p>
+            <span>годин</span>
+          </article>
+
+          <article class="result-card">
+            <h3>Максимальна результативність</h3>
+            <p id="maxEfficiency">—</p>
+            <span>умовних балів</span>
+          </article>
+
+          <article class="result-card">
+            <h3>Використаний бюджет</h3>
+            <p id="usedBudget">—</p>
+            <span>гривень</span>
+          </article>
+
+          <article class="result-card">
+            <h3>Використаний час</h3>
+            <p id="usedTime">—</p>
+            <span>годин</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Інтерпретація результатів -->
+
+      <section class="conclusion">
+        <h2>Аналітичний висновок</h2>
+
+        <p id="conclusion" aria-live="polite">
+          Введіть вихідні дані та виконайте оптимізацію.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Digital Research Lab | 2026</p>
+      <p>Застосування сучасних ІТ у науковій діяльності</p>
+    </footer>
+  </body>
+</html>
